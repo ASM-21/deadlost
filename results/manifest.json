@@ -385,7 +385,7 @@
     },
     ".github/workflows/ci.yml": {
       "group": "config",
-      "sha256": "26227caf2d2048a12ed996c23719ab8124140990a694a029181e018d47fe93f5",
+      "sha256": "381005e086916c213b300a1a82a76762afbc53896cbfcb46042657bf926129e0",
       "bytes": 2685,
       "mtime": "2026-08-30T03:10:27+00:00"
     },
