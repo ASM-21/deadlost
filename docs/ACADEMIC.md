@@ -8,11 +8,11 @@ fills, candidate venues, and which finding is nearest to a short paper.
 **Citation status.** Works marked **(bib)** are in
 [references.bib](references.bib) and were audited against primary sources in the
 September 2026 pass described in LITERATURE.md. Works marked **(new)** were added
-here; they are well-known, and their bibliographic details are given in full so
-they can be checked, but they have **not yet been audited against the primary
-source** in the way the (bib) entries were, and they are not yet in
-references.bib. Nothing is cited for a specific number unless it is a (bib)
-entry whose number LITERATURE.md already quotes.
+here. Their authors, titles, venues, volumes and pages were checked against
+publisher and bibliographic index records in December 2026, but they are not yet
+in references.bib, and their content has not been audited against the paper in
+the way the (bib) entries were. Nothing is cited for a specific number unless it
+is a (bib) entry whose number LITERATURE.md already quotes.
 
 ---
 
@@ -29,23 +29,27 @@ entry whose number LITERATURE.md already quotes.
 - McIlroy-Young et al. (2020), Maia (bib): move-level models of human play by
   rating; the natural engine-side counterpart.
 - Sunk cost and escalation of commitment: Staw (1976), "Knee-deep in the big
-  muddy", *Organizational Behavior and Human Performance* 16(1), 27-44 (new);
+  muddy: a study of escalating commitment to a chosen course of action",
+  *Organizational Behavior and Human Performance* 16(1), 27-44 (new);
   Arkes & Blumer (1985), "The psychology of sunk cost", *Organizational Behavior
   and Human Decision Processes* 35(1), 124-140 (new).
 - Reference points and stopping: Camerer, Babcock, Loewenstein & Thaler (1997),
   "Labor supply of New York City cabdrivers: one day at a time", *Quarterly
   Journal of Economics* 112(2), 407-441 (new); Heath, Larrick & Wu (1999), "Goals
   as reference points", *Cognitive Psychology* 38(1), 79-109 (new).
-- Milestones as goals: Pope & Simonsohn (2011), "Round numbers as goals",
-  *Psychological Science* 22(1), 71-79 (new); Allen, Dechow, Pope & Wu (2017),
-  "Reference-dependent preferences: evidence from marathon runners", *Management
-  Science* 63(6), 1657-1672 (new). Relevant to track 13's finding that lost
+- Milestones as goals: Pope & Simonsohn (2011), "Round numbers as goals:
+  evidence from baseball, SAT takers, and the lab", *Psychological Science*
+  22(1), 71-79 (new); Allen, Dechow, Pope & Wu (2017), "Reference-dependent
+  preferences: evidence from marathon runners", *Management Science* 63(6),
+  1657-1672 (new). Relevant to track 13's finding that lost
   players concede just after reaching the move-40 control.
 - Bunching estimators, the method track 13 adapts: Saez (2010), "Do taxpayers
   bunch at kink points?", *American Economic Journal: Economic Policy* 2(3),
-  180-212 (new); Chetty, Friedman, Olsen & Pistaferri (2011), *Quarterly Journal of
-  Economics* 126(2), 749-804 (new); Kleven (2016), "Bunching", *Annual Review of
-  Economics* 8, 435-464 (new).
+  180-212 (new); Chetty, Friedman, Olsen & Pistaferri (2011), "Adjustment
+  costs, firm responses, and micro vs. macro labor supply elasticities: evidence
+  from Danish tax records", *Quarterly Journal of Economics* 126(2), 749-804
+  (new); Kleven (2016), "Bunching", *Annual Review of Economics* 8, 435-464
+  (new).
 
 **Gap filled.** No study found compares how often lost games are played to
 checkmate across media for the same players. The within-player, FIDE-ID-linked
@@ -144,8 +148,9 @@ What it still needs before submission:
    medium, and test whether players' concession timing responds to it (a
    rational-stopping benchmark against which sunk-cost or norm explanations can
    be judged).
-3. **A citation audit of the (new) entries above**, and their addition to
-   references.bib, to the same standard as the September 2026 pass.
+3. **The (new) entries above added to references.bib**, with their content
+   audited against the papers to the same standard as the September 2026 pass
+   (their bibliographic details are already checked).
 4. **A simulation check of the track 13 estimator** reported in the paper: power
    to detect a given flag rate at the observed sample size, alongside the
    synthetic recovery tests already in `tests/test_t13_time_control.py`.

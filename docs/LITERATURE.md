@@ -258,9 +258,9 @@ the first control at 0.35% of classical losses; forfeits elsewhere in a game are
 not bounded. The control instead concentrates *concessions* just after move 40,
 which connects to work on milestones and round numbers as reference points for
 stopping (Pope & Simonsohn 2011; Allen et al. 2017). None of these works was
-part of the September 2026 audit; they are listed with full details, and marked
-as not yet audited, in [ACADEMIC.md](ACADEMIC.md), which also sets out candidate
-venues for each finding.
+part of the September 2026 audit; they are listed with full details, checked
+against bibliographic records but not yet in references.bib, in
+[ACADEMIC.md](ACADEMIC.md), which also sets out candidate venues for each finding.
 
 Readers who know of prior work comparing resignation across formats are invited
 to say so through the "Challenge a finding" issue template.
