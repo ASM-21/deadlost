@@ -1,5 +1,5 @@
 {
-  "created_utc": "2026-12-01T08:10:18.673397+00:00",
+  "created_utc": "2026-12-01T08:12:23.216049+00:00",
   "environment": {
     "python_chess": "1.11.2",
     "numpy": "2.4.4",
@@ -223,9 +223,9 @@
     },
     "tests/test_core.py": {
       "group": "code",
-      "sha256": "a0e55fbf488d7bd129c5be1c01d755fcd986e9163c06ba066d6b0d98b4518271",
+      "sha256": "8512fe9d2dd788c7b17722d6f7acee4b1a9f1c3f77788c8737910fdc10c2c72a",
       "bytes": 19149,
-      "mtime": "2026-10-02T18:31:25.344226+00:00"
+      "mtime": "2026-12-01T08:12:23.163535+00:00"
     },
     "tests/test_headlines.py": {
       "group": "code",
