@@ -43,6 +43,7 @@ TRACKS = {
     10: ("t10_multiverse.json", "Specification curves with joint inference: rating gradient robust, time effect borderline."),
     11: ("t11_matched_skill.json", "New: lost positions are saved online because OTB players concede; same 558 players mate 11.6 pts more online."),
     12: ("t12_titled_tuesday.json", "Independent replication of 11 via FIDE-ID linkage; gap holds at matched time control; ~30% of online losses are flags."),
+    13: ("t13_time_control.json", "Bounds OTB time forfeits at the move-40 control at 0.35% of classical losses; the control instead times concessions."),
 }
 
 

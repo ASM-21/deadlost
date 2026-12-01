@@ -194,7 +194,7 @@ not a discovery of this repository.
 
 ---
 
-## 7. Why lost positions are saved online (tracks 6, 9, 11 and 12)
+## 7. Why lost positions are saved online (tracks 6, 9, 11, 12 and 13)
 
 *Verdict from the audit: apparently new, partially anticipated.* No study was
 found that compares, between online and over-the-board play, how often a lost
@@ -246,6 +246,21 @@ were won because the opponent ran out of time.
 long a game continued, a post-treatment collider (**Elwert & Winship 2014**). The
 direct and linked measurements condition on nothing after the position is lost,
 and the argument rests on those.
+
+**What track 13 adds, and the literature it borrows from.** Over the board, the
+remaining confound is that TWIC cannot tell a resignation from a loss on time.
+Track 13 reads the move-40 time control as a natural experiment: a flag there
+leaves the loser on 39 moves, so time forfeits at the control appear as an
+excess in one cell of the ending-move distribution over a smooth counterfactual.
+That is the logic of bunching estimators in public economics (Saez 2010; Chetty
+et al. 2011; Kleven 2016), applied to a game record. The result bounds forfeits at
+the first control at 0.35% of classical losses; forfeits elsewhere in a game are
+not bounded. The control instead concentrates *concessions* just after move 40,
+which connects to work on milestones and round numbers as reference points for
+stopping (Pope & Simonsohn 2011; Allen et al. 2017). None of these works was
+part of the September 2026 audit; they are listed with full details, and marked
+as not yet audited, in [ACADEMIC.md](ACADEMIC.md), which also sets out candidate
+venues for each finding.
 
 Readers who know of prior work comparing resignation across formats are invited
 to say so through the "Challenge a finding" issue template.

@@ -265,6 +265,39 @@ At matched skill the gap does not shrink (11.3 to 16.5 points), though that
 contrast is itself borderline (interval −0.3 to +28.3). The within-player results
 make it unnecessary to lean on.
 
+**How many over-the-board losses are time forfeits? (track 13).** TWIC has no
+termination tags, but classical over-the-board chess has something online blitz
+does not: a first time control at move 40. A player who loses on time there fails
+to complete move 40, so the score ends with the loser on 39 moves and the winner
+having moved last. Nothing else is special about that cell, so flags at the
+control show up as an excess over a smooth baseline fitted to the neighbouring
+move numbers, read from the move list alone. In 80,343 decisive classical games:
+
+- **The flag cell is nearly empty.** Its excess is 0.12% of decisive games, with
+  an interval that touches zero. Counting a flagged player's unfinished 40th move
+  as recorded as well, forfeits at the first control are at most **0.35%** of
+  classical losses (upper 95% limit).
+- **The control instead times concessions.** 0.83% of decisive games end just
+  after the loser completes move 40 (interval 0.68% to 0.96%), an excess about seven
+  times the largest at any of 14 placebo move numbers. Players who are lost tend to
+  reach the control and then stop.
+- **The method can see flags where they should be.** In 1998-2004, before
+  increments from move one were universal, the flag cell carries a clear excess of
+  0.41%; in every later era its interval spans zero.
+- **Placebos are silent.** Fast over-the-board play, TWIC's online events and
+  chess.com Titled Tuesday, none of which has a move-40 control, show no excess in
+  either cell, and neither do Titled Tuesday's known time forfeits.
+
+For the same players to concede no more often over the board than online, 40.7%
+of their classical losses would have to be time forfeits, 118 times the bound at
+the first control. Forfeits away from the control (a second session or a
+sudden-death finish) leave no mark in the move list and are not bounded here; to
+close the gap on their own they would have to be more common than in three-minute
+online blitz, where 30% of losses are time forfeits. The baseline matters only if
+it is misspecified: a straight line on the log scale fits badly (dispersion 13.4,
+against about 1 for a quadratic) and inflates both cells, but even its worst case
+leaves the flag cell near 1%.
+
 **Scope and limits.** Only the checkmate contrast is a clean estimate. Over the
 board, resignation and time forfeit cannot be separated, so "conceded" contrasts
 are bounds, and for the engine-based measure "stopped early" combines the two;
@@ -334,6 +367,11 @@ every bound above carries it.
 | P6 | Engine determinism across run order | Passes |
 | P7 | Drift in the composition of scored moves | Passes (was retraction 4) |
 | P8 | Non-classical games reaching classical analyses | Passes |
+| P13a | Track 13's move-40 spike against 14 placebo move numbers | Passes |
+| P13b | Track 13 in formats with no move-40 control | Passes |
+| P13c | Track 13's baseline specification (24 variants) | Passes |
+| P13d | Every control-related ending counted as a time forfeit | Passes |
+| P13e | Track 13's flag cell against placebo noise | Informational |
 
 ## Open
 
@@ -341,7 +379,8 @@ Lichess's official database and TWIC's own site are unreachable from the build
 environment, so both corpora come from GitHub mirrors. That leaves three
 questions open: whether errors jump at a bullet or blitz threshold, how errors
 depend on the remaining clock within a game, and the exact split between
-resignation and time forfeits over the board. Pointing `scripts/fetch_data.sh`
+resignation and time forfeits over the board. Track 13 bounds that split at the
+first time control but not elsewhere in the game. Pointing `scripts/fetch_data.sh`
 at a Lichess monthly dump would address the first two.
 
 ## References

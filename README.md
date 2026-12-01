@@ -81,7 +81,7 @@ expensive part, about two hours of Stockfish analysis, ships with it in
 | 6 | Engine opening evaluations don't predict practical results | Consistent | No rating band survives multiplicity correction |
 | 7 | No detectable rating drift at a fixed rating | Null | −0.71 cp per decade, but it could only have seen drift of about ±1.5 |
 | 8 | Ageing and calendar time can't be separated within a career | Replicates | The textbook age-period-cohort limit, met in practice |
-| 9 | Lost positions are saved online because players there don't concede | **New** | The headline above; the same pattern appears in Lichess rapid, TWIC's online events and chess.com's own exports |
+| 9 | Lost positions are saved online because players there don't concede | **New** | The headline above; the same pattern appears in Lichess rapid, TWIC's online events and chess.com's own exports. Track 13 bounds over-the-board time forfeits at the move-40 control at 0.35% of losses |
 
 **New**: no prior study found. **Replicates**: a known result, reproduced.
 **Consistent**: agrees with prior work, not an independent test of it.
@@ -115,7 +115,7 @@ literature after the results existed did what no automated check could.
 
 ## Why you can trust it, and how far
 
-- **Every number is pinned.** 57 published numbers are bound to results files by
+- **Every number is pinned.** 67 published numbers are bound to results files by
   `scripts/check_claims.py`, which fails the build if one drifts, reverses sign,
   appears in this README without a registered source, or loses a required caveat.
 - **The headline was replicated on different games.** Track 11 and track 12 both
@@ -132,7 +132,8 @@ literature after the results existed did what no automated check could.
 - **Moves are not independent observations.** Intervals resample whole games or
   players; doing otherwise would make them 1.48x too narrow.
 - **Eight probes try to break the other tracks.** One fires today, and it is the
-  reason for retraction 2.
+  reason for retraction 2. Track 13 carries five more against its own result;
+  none fires.
 - **It reproduces from nothing.** A fresh clone on a different numerical library
   build regenerates every result with no drift beyond the tenth significant digit.
 
@@ -155,8 +156,21 @@ Lichess's official database and TWIC's own site were unreachable from the build
 environment, so the corpora come from GitHub mirrors. That leaves three questions
 open: whether errors jump at some bullet or blitz threshold, how errors depend on
 the time left on the clock, and how often over-the-board losses are resignations
-rather than time forfeits. Pointing `scripts/fetch_data.sh` at a Lichess monthly
-dump would answer the first two.
+rather than time forfeits. Track 13 narrows the third from the move list alone:
+time forfeits at the first time control are at most 0.35% of classical losses,
+against 40.7% that would be needed to erase the concession gap, though forfeits
+later in a game remain unbounded. Pointing `scripts/fetch_data.sh` at a Lichess
+monthly dump would answer the first two.
+
+## Who can use it
+
+[docs/PRACTITIONERS.md](docs/PRACTITIONERS.md) takes each finding to the people
+who could act on it: online platforms (fair play, time controls, resignation
+design, rating systems), coaches and federations, arbiters and organisers, teams
+building human-like engines, and designers of other competitive online games.
+[docs/ACADEMIC.md](docs/ACADEMIC.md) places each finding against its closest
+literature, names the gap it fills and candidate venues, and says which result is
+closest to a short paper and what it still needs.
 
 ## Contributing
 
@@ -218,9 +232,9 @@ src/deadlost/
   power.py             minimum detectable effects for every null
   multiverse.py        specification curves with joint inference
   cli.py, export.py    the deadlost command and the reusable dataset
-  tracks/t1..t12       one module per question
+  tracks/t1..t13       one module per question
 scripts/               fetch, build, claims check, power report, manifest, report page
-tests/                 142 tests: behaviour, headline pins, retraction guards
+tests/                 164 tests: behaviour, headline pins, retraction guards
 results/               committed results, the single source of truth for all prose
 data/eval/             committed engine evaluations
 docs/                  literature review, bibliography, FAQ, findings page
