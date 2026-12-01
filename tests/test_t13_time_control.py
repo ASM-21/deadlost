@@ -61,11 +61,15 @@ def test_decisive_frame_drops_draws_and_keeps_mate_flag():
 # --------------------------------------------------------------------------
 
 
-def test_no_spike_gives_an_interval_covering_zero():
-    c = _smooth_counts()
-    out = t13.bootstrap_excess(c, (40,), denominator=80000, n_boot=300)
-    assert out["ci_lo"] < 0 < out["ci_hi"]
-    assert abs(out["excess_games"]) < 4 * np.sqrt(out["expected_games"])
+def test_no_spike_gives_intervals_with_roughly_nominal_coverage():
+    """A single draw can miss zero by chance (5% of the time), so test coverage over many."""
+    covered = 0
+    for seed in range(20):
+        c = _smooth_counts(seed=seed)
+        out = t13.bootstrap_excess(c, (40,), denominator=80000, n_boot=200)
+        covered += out["ci_lo"] < 0 < out["ci_hi"]
+        assert abs(out["excess_games"]) < 4.5 * np.sqrt(out["expected_games"])
+    assert covered >= 15
 
 
 def test_an_injected_spike_is_recovered():

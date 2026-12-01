@@ -1,5 +1,5 @@
 {
-  "created_utc": "2026-12-01T08:12:23.216049+00:00",
+  "created_utc": "2026-12-01T08:13:50.275639+00:00",
   "environment": {
     "python_chess": "1.11.2",
     "numpy": "2.4.4",
@@ -235,9 +235,9 @@
     },
     "tests/test_t13_time_control.py": {
       "group": "code",
-      "sha256": "aa98d58e30d1027f6903a3a6d5b5cd13601f9cdd0958db67ebacf1cf44d22c88",
-      "bytes": 4397,
-      "mtime": "2026-12-01T08:07:19.948744+00:00"
+      "sha256": "5daf3d9442b71ed9f380c976172a5c9ebbfddd9238cb351808f5abc94243a055",
+      "bytes": 4604,
+      "mtime": "2026-12-01T08:13:42.381858+00:00"
     },
     "results/node_calibration.json": {
       "group": "results",
