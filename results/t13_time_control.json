@@ -1,0 +1,624 @@
+{
+  "design": {
+    "corpus": "TWIC classical over-the-board games (format == classical_otb)",
+    "games_source": "data/raw/twic (direct ingest)",
+    "twic_games": 172430,
+    "classical_games": 119794,
+    "control_move": 40,
+    "baseline": "Poisson log-polynomial, degree 2, moves 30-50, cells [39, 40] held out",
+    "bootstrap": "1000 multinomial resamples of the ending-move histogram, seed 20260810",
+    "denominator": "all decisive classical games (every one is a loss for someone)"
+  },
+  "control_signature": {
+    "decisive_games": 80343,
+    "non_mate_losses": 76873,
+    "winner_moved_last_share_of_non_mate": 0.9287656264228012,
+    "flag_cell_loser_39_winner_last": {
+      "observed_games": 2134,
+      "expected_games": 2041.3,
+      "excess_games": 92.7,
+      "excess_share": 0.0011534217319025199,
+      "ci_lo": -3.646644525728712e-06,
+      "ci_hi": 0.002378788825521506,
+      "excludes_zero": false,
+      "denominator": 80343
+    },
+    "flag_with_recorded_move_loser_40_loser_last": {
+      "observed_games": 227,
+      "expected_games": 150.5,
+      "excess_games": 76.5,
+      "excess_share": 0.0009518511819486621,
+      "ci_lo": 0.0005559295708630752,
+      "ci_hi": 0.0013171707918510432,
+      "excludes_zero": true,
+      "denominator": 80343
+    },
+    "post_control_loser_40": {
+      "observed_games": 2809,
+      "expected_games": 2145.2,
+      "excess_games": 663.8,
+      "excess_share": 0.008262218018827277,
+      "ci_lo": 0.006846223405932472,
+      "ci_hi": 0.009577297860334653,
+      "excludes_zero": true,
+      "denominator": 80343
+    }
+  },
+  "flag_bound_at_first_control": {
+    "point": 0.002105272913851182,
+    "ci_lo": 0.0008334689784653748,
+    "ci_hi": 0.0034590478257950914,
+    "upper_bound": 0.0034590478257950914
+  },
+  "baseline_multiverse": {
+    "specifications": 24,
+    "flag_excess_range": [
+      0.00030501267206677925,
+      0.01055063347156465
+    ],
+    "post_control_excess_range": [
+      0.008101189870744313,
+      0.013031569551189323
+    ],
+    "post_control_positive_in_all": true,
+    "degree_2_or_3": {
+      "specifications": 16,
+      "flag_excess_range": [
+        0.00030501267206677925,
+        0.0012472499751689813
+      ],
+      "post_control_excess_range": [
+        0.008101189870744313,
+        0.00842404580098909
+      ]
+    },
+    "fit_dispersion_by_degree": {
+      "1": 13.388346220657366,
+      "2": 1.0294177949419783,
+      "3": 0.9038728305101132
+    },
+    "reading": "A straight line on the log scale cannot follow the curvature of the ending-move distribution (its Pearson dispersion is well above 1), so it leaves curvature in the held-out cells and inflates both excesses. Degree 2 and 3 fit to within Poisson noise and agree closely.",
+    "rows": [
+      {
+        "degree": 1,
+        "window": [
+          32,
+          48
+        ],
+        "flag_cells": [
+          39
+        ],
+        "flag_excess_share": 0.002712425232326578,
+        "post_control_excess_share": 0.010033219960423488
+      },
+      {
+        "degree": 1,
+        "window": [
+          32,
+          48
+        ],
+        "flag_cells": [
+          38,
+          39
+        ],
+        "flag_excess_share": 0.004048071427371239,
+        "post_control_excess_share": 0.010033219960423488
+      },
+      {
+        "degree": 1,
+        "window": [
+          30,
+          50
+        ],
+        "flag_cells": [
+          39
+        ],
+        "flag_excess_share": 0.0034896391321716266,
+        "post_control_excess_share": 0.0108367220078252
+      },
+      {
+        "degree": 1,
+        "window": [
+          30,
+          50
+        ],
+        "flag_cells": [
+          38,
+          39
+        ],
+        "flag_excess_share": 0.005708420497087464,
+        "post_control_excess_share": 0.0108367220078252
+      },
+      {
+        "degree": 1,
+        "window": [
+          28,
+          52
+        ],
+        "flag_cells": [
+          39
+        ],
+        "flag_excess_share": 0.0042967519154380575,
+        "post_control_excess_share": 0.011608261605752778
+      },
+      {
+        "degree": 1,
+        "window": [
+          28,
+          52
+        ],
+        "flag_cells": [
+          38,
+          39
+        ],
+        "flag_excess_share": 0.007458012310679836,
+        "post_control_excess_share": 0.011608261605752778
+      },
+      {
+        "degree": 1,
+        "window": [
+          25,
+          55
+        ],
+        "flag_cells": [
+          39
+        ],
+        "flag_excess_share": 0.005754726213107361,
+        "post_control_excess_share": 0.013031569551189323
+      },
+      {
+        "degree": 1,
+        "window": [
+          25,
+          55
+        ],
+        "flag_cells": [
+          38,
+          39
+        ],
+        "flag_excess_share": 0.01055063347156465,
+        "post_control_excess_share": 0.013031569551189323
+      },
+      {
+        "degree": 2,
+        "window": [
+          32,
+          48
+        ],
+        "flag_cells": [
+          39
+        ],
+        "flag_excess_share": 0.0012155470181431213,
+        "post_control_excess_share": 0.008334830779380546
+      },
+      {
+        "degree": 2,
+        "window": [
+          32,
+          48
+        ],
+        "flag_cells": [
+          38,
+          39
+        ],
+        "flag_excess_share": 0.0008942626485185106,
+        "post_control_excess_share": 0.008334830779380546
+      },
+      {
+        "degree": 2,
+        "window": [
+          30,
+          50
+        ],
+        "flag_cells": [
+          39
+        ],
+        "flag_excess_share": 0.0011534217319025199,
+        "post_control_excess_share": 0.008262218018827277
+      },
+      {
+        "degree": 2,
+        "window": [
+          30,
+          50
+        ],
+        "flag_cells": [
+          38,
+          39
+        ],
+        "flag_excess_share": 0.0008166799123994902,
+        "post_control_excess_share": 0.008262218018827277
+      },
+      {
+        "degree": 2,
+        "window": [
+          28,
+          52
+        ],
+        "flag_cells": [
+          39
+        ],
+        "flag_excess_share": 0.0012472499751689813,
+        "post_control_excess_share": 0.00831026915429784
+      },
+      {
+        "degree": 2,
+        "window": [
+          28,
+          52
+        ],
+        "flag_cells": [
+          38,
+          39
+        ],
+        "flag_excess_share": 0.0011359626119851374,
+        "post_control_excess_share": 0.00831026915429784
+      },
+      {
+        "degree": 2,
+        "window": [
+          25,
+          55
+        ],
+        "flag_cells": [
+          39
+        ],
+        "flag_excess_share": 0.0011004516998710445,
+        "post_control_excess_share": 0.008101189870744313
+      },
+      {
+        "degree": 2,
+        "window": [
+          25,
+          55
+        ],
+        "flag_cells": [
+          38,
+          39
+        ],
+        "flag_excess_share": 0.0009428332182357649,
+        "post_control_excess_share": 0.008101189870744313
+      },
+      {
+        "degree": 3,
+        "window": [
+          32,
+          48
+        ],
+        "flag_cells": [
+          39
+        ],
+        "flag_excess_share": 0.0011646583431867525,
+        "post_control_excess_share": 0.008346901690200819
+      },
+      {
+        "degree": 3,
+        "window": [
+          32,
+          48
+        ],
+        "flag_cells": [
+          38,
+          39
+        ],
+        "flag_excess_share": 0.000658156374562496,
+        "post_control_excess_share": 0.008346901690200819
+      },
+      {
+        "degree": 3,
+        "window": [
+          30,
+          50
+        ],
+        "flag_cells": [
+          39
+        ],
+        "flag_excess_share": 0.0010992336294210166,
+        "post_control_excess_share": 0.00829850364852442
+      },
+      {
+        "degree": 3,
+        "window": [
+          30,
+          50
+        ],
+        "flag_cells": [
+          38,
+          39
+        ],
+        "flag_excess_share": 0.0005695303165118744,
+        "post_control_excess_share": 0.00829850364852442
+      },
+      {
+        "degree": 3,
+        "window": [
+          28,
+          52
+        ],
+        "flag_cells": [
+          39
+        ],
+        "flag_excess_share": 0.0011352127734606428,
+        "post_control_excess_share": 0.00842404580098909
+      },
+      {
+        "degree": 3,
+        "window": [
+          28,
+          52
+        ],
+        "flag_cells": [
+          38,
+          39
+        ],
+        "flag_excess_share": 0.0006095431200555679,
+        "post_control_excess_share": 0.00842404580098909
+      },
+      {
+        "degree": 3,
+        "window": [
+          25,
+          55
+        ],
+        "flag_cells": [
+          39
+        ],
+        "flag_excess_share": 0.0009836996168522776,
+        "post_control_excess_share": 0.008321341903503482
+      },
+      {
+        "degree": 3,
+        "window": [
+          25,
+          55
+        ],
+        "flag_cells": [
+          38,
+          39
+        ],
+        "flag_excess_share": 0.00030501267206677925,
+        "post_control_excess_share": 0.008321341903503482
+      }
+    ]
+  },
+  "placebo_moves": {
+    "targets": [
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "by_move": {
+      "30": {
+        "winner_last_excess_share": -1.2805294998267866e-05,
+        "any_order_excess_share": -6.757656664314894e-05
+      },
+      "31": {
+        "winner_last_excess_share": 1.923929939538705e-05,
+        "any_order_excess_share": -0.00018449834789902966
+      },
+      "32": {
+        "winner_last_excess_share": 0.000271518408297302,
+        "any_order_excess_share": 0.000259764278836014
+      },
+      "33": {
+        "winner_last_excess_share": -0.0002993912149645057,
+        "any_order_excess_share": -0.0003184522200590982
+      },
+      "34": {
+        "winner_last_excess_share": 0.0004473221003649443,
+        "any_order_excess_share": 0.0005696324484771188
+      },
+      "35": {
+        "winner_last_excess_share": -0.0010984024562203892,
+        "any_order_excess_share": -0.0011883474998969914
+      },
+      "36": {
+        "winner_last_excess_share": -0.00043394383013125974,
+        "any_order_excess_share": -0.00040974974057686307
+      },
+      "44": {
+        "winner_last_excess_share": 0.00016670759466965926,
+        "any_order_excess_share": 0.00030326387885555963
+      },
+      "45": {
+        "winner_last_excess_share": -0.0010371874543497637,
+        "any_order_excess_share": -0.0010335483972580932
+      },
+      "46": {
+        "winner_last_excess_share": -0.00012766456772656418,
+        "any_order_excess_share": -0.0001793578992817401
+      },
+      "47": {
+        "winner_last_excess_share": -6.535933943265596e-05,
+        "any_order_excess_share": -0.00014742992582145647
+      },
+      "48": {
+        "winner_last_excess_share": 0.0007507970196808049,
+        "any_order_excess_share": 0.0007987249377821174
+      },
+      "49": {
+        "winner_last_excess_share": -0.000534283889964542,
+        "any_order_excess_share": -0.0006340306168538326
+      },
+      "50": {
+        "winner_last_excess_share": -0.00034947981836804426,
+        "any_order_excess_share": -0.00030227955925339053
+      }
+    },
+    "any_order_max_abs": 0.0011883474998969914,
+    "any_order_sd": 0.0005546207451608848,
+    "winner_last_max_abs": 0.0010984024562203892,
+    "winner_last_sd": 0.0005170458274241644
+  },
+  "placebo_formats": {
+    "twic_fast_otb": {
+      "decisive_games": 5753,
+      "flag_cell": {
+        "excess_share": -2.0617111698405427e-05,
+        "ci_lo": -0.004312885520271392,
+        "ci_hi": 0.004415350595064987,
+        "excludes_zero": false
+      },
+      "post_control": {
+        "excess_share": -0.002246374959118641,
+        "ci_lo": -0.00682573251059893,
+        "ci_hi": 0.0019408241016140276,
+        "excludes_zero": false
+      }
+    },
+    "twic_online": {
+      "decisive_games": 40496,
+      "flag_cell": {
+        "excess_share": -0.00019310839168657743,
+        "ci_lo": -0.0017405843038722558,
+        "ci_hi": 0.0012107605669499002,
+        "excludes_zero": false
+      },
+      "post_control": {
+        "excess_share": -0.0003646372662430598,
+        "ci_lo": -0.0018609025777831547,
+        "ci_hi": 0.0011687295408034193,
+        "excludes_zero": false
+      }
+    },
+    "titled_tuesday_all": {
+      "decisive_games": 151182,
+      "flag_cell": {
+        "excess_share": -0.0002517017338740527,
+        "ci_lo": -0.0010730177560250823,
+        "ci_hi": 0.0005532697397614194,
+        "excludes_zero": false
+      },
+      "post_control": {
+        "excess_share": -0.0001650798707502553,
+        "ci_lo": -0.0009449752756270344,
+        "ci_hi": 0.0005396998564695045,
+        "excludes_zero": false
+      }
+    },
+    "titled_tuesday_known_time_forfeits": {
+      "forfeits": 45458,
+      "flag_cell": {
+        "excess_share": -0.0012125639447591703,
+        "ci_lo": -0.003016813392542779,
+        "ci_hi": 0.00047646006165216824,
+        "excludes_zero": false
+      },
+      "note": "Share of known time forfeits, not of all decisive games."
+    }
+  },
+  "by_era": {
+    "1998-2004": {
+      "decisive_games": 15039,
+      "flag_excess_share": 0.004050735921045481,
+      "flag_ci": [
+        0.0011324433373166836,
+        0.0070719265069523725
+      ],
+      "post_control_excess_share": 0.012179743295469371,
+      "post_control_ci": [
+        0.009439233171588889,
+        0.01576081344888095
+      ]
+    },
+    "2005-2012": {
+      "decisive_games": 18781,
+      "flag_excess_share": -0.0003983830030862615,
+      "flag_ci": [
+        -0.002783761490453629,
+        0.0021036964229413477
+      ],
+      "post_control_excess_share": 0.005966931600077393,
+      "post_control_ci": [
+        0.0030318818153873064,
+        0.008755848180372904
+      ]
+    },
+    "2013-2019": {
+      "decisive_games": 25804,
+      "flag_excess_share": 0.001087794846143553,
+      "flag_ci": [
+        -0.0009974313753708124,
+        0.0032445850813354184
+      ],
+      "post_control_excess_share": 0.008774900137016416,
+      "post_control_ci": [
+        0.0064495965989443136,
+        0.011171208570488976
+      ]
+    },
+    "2020-2026": {
+      "decisive_games": 20719,
+      "flag_excess_share": 0.0005332667818853993,
+      "flag_ci": [
+        -0.0016515033084016188,
+        0.00316851672504543
+      ],
+      "post_control_excess_share": 0.006858240707173919,
+      "post_control_ci": [
+        0.004346839838986014,
+        0.00949279665741671
+      ]
+    }
+  },
+  "tipping_point": {
+    "otb_non_mate_share": 0.9574901191117952,
+    "online_conceded_share": 0.55023516101798,
+    "forfeit_share_needed_to_equalise": 0.4072549580938152,
+    "flag_bound_at_first_control": 0.0034590478257950914,
+    "needed_over_bound": 117.7361454955322,
+    "online_blitz_time_forfeit_share": 0.3034,
+    "needed_exceeds_online_blitz_forfeit_share": true,
+    "reading": "For the same players to concede no more often over the board than online, at least this share of their classical losses would have to be time forfeits. The move list bounds forfeits at the first control far below it. Forfeits elsewhere are not identified here; to close the gap alone they would have to exceed the time-forfeit share of three-minute online blitz."
+  },
+  "probes": [
+    {
+      "probe": "P13a post-control spike against placebo move numbers",
+      "statistic": 6.952695250794456,
+      "fired": false,
+      "reading": "Ratio of the move-40 excess to the largest excess at any placebo move."
+    },
+    {
+      "probe": "P13b placebo formats without a move-40 control",
+      "formats_with_a_positive_spike": [],
+      "fired": false
+    },
+    {
+      "probe": "P13c baseline specification",
+      "worst_flag_excess_share": 0.01055063347156465,
+      "post_control_positive_in_all": true,
+      "fired": false
+    },
+    {
+      "probe": "P13d adversarial: every control-related ending counted as a forfeit",
+      "worst_case_share": 0.013036345686129745,
+      "fired": false
+    },
+    {
+      "probe": "P13e flag cell against placebo noise",
+      "flag_excess_share": 0.0011534217319025199,
+      "placebo_winner_last_max_abs": 0.0010984024562203892,
+      "within_placebo_range": false,
+      "fired": false,
+      "reading": "Informational. If the flag cell sits inside the placebo range, forfeits at the control are indistinguishable from zero and the bound, not the point estimate, is what to quote."
+    }
+  ],
+  "conclusion": "The first time control leaves a clear mark on how classical games end, but almost all of it is losses that come just AFTER the loser reaches move 40, not flags at the control. Time forfeits at the first control are bounded at a fraction of one percent of classical losses, two orders of magnitude below the share that would erase the concession gap of claim 9.",
+  "limits": [
+    "Forfeits away from the first control (second session, sudden death) leave no move-list signature and are not bounded.",
+    "Assumes the move list of a flagged game stops at the last completed move; P13d drops that assumption.",
+    "The flag cell can also hold resignations caused by time trouble, so it bounds forfeits from above rather than estimating them.",
+    "TWIC carries no time-control tag; events with no move-40 control dilute the signature toward zero."
+  ]
+}

@@ -803,3 +803,74 @@ def test_t12_is_a_different_set_of_games_from_track_11():
     d = _load("t12_titled_tuesday.json")["overlap_with_twic_online"]
     assert d["share_of_titled_tuesday_sample"] < 0.05
     assert d["event_dates_shared"] <= 5
+
+
+# --------------------------------------------------------------------------
+# track 13: the first time control, and how many over-the-board losses are flags
+# --------------------------------------------------------------------------
+
+
+def test_t13_runs_on_the_same_games_as_track_1():
+    d = _load("t13_time_control.json")["design"]
+    assert d["twic_games"] == 172430
+    assert d["classical_games"] == 119794
+
+
+def test_t13_post_control_spike_is_real_and_sized_as_published():
+    post = _load("t13_time_control.json")["control_signature"]["post_control_loser_40"]
+    assert post["excludes_zero"] and post["ci_lo"] > 0
+    assert post["excess_share"] == pytest.approx(0.0083, abs=0.0005)
+
+
+def test_t13_flag_cell_is_small_and_quoted_as_a_bound():
+    d = _load("t13_time_control.json")
+    flag = d["control_signature"]["flag_cell_loser_39_winner_last"]
+    assert flag["excess_share"] == pytest.approx(0.0012, abs=0.0005)
+    assert not flag["excludes_zero"]
+    bound = d["flag_bound_at_first_control"]
+    assert bound["upper_bound"] == pytest.approx(0.0035, abs=0.0005)
+    assert bound["upper_bound"] < 0.01
+
+
+def test_t13_tipping_point_is_two_orders_above_the_bound():
+    tip = _load("t13_time_control.json")["tipping_point"]
+    assert tip["forfeit_share_needed_to_equalise"] == pytest.approx(0.407, abs=0.003)
+    assert tip["needed_over_bound"] > 100
+    # Closing the gap with forfeits elsewhere would need more of them than 3-minute online blitz has.
+    assert tip["needed_exceeds_online_blitz_forfeit_share"]
+
+
+def test_t13_placebo_formats_show_no_spike():
+    pf = _load("t13_time_control.json")["placebo_formats"]
+    for key in ("twic_fast_otb", "twic_online", "titled_tuesday_all"):
+        assert not pf[key]["post_control"]["excludes_zero"], key
+        assert not pf[key]["flag_cell"]["excludes_zero"], key
+    assert not pf["titled_tuesday_known_time_forfeits"]["flag_cell"]["excludes_zero"]
+
+
+def test_t13_spike_stands_clear_of_placebo_moves():
+    d = _load("t13_time_control.json")
+    post = d["control_signature"]["post_control_loser_40"]["excess_share"]
+    assert post > 5 * d["placebo_moves"]["any_order_max_abs"]
+
+
+def test_t13_baseline_choice_matters_only_when_misspecified():
+    m = _load("t13_time_control.json")["baseline_multiverse"]
+    assert m["post_control_positive_in_all"]
+    disp = m["fit_dispersion_by_degree"]
+    assert disp["1"] > 5 and disp["2"] < 1.5 and disp["3"] < 1.5
+    lo, hi = m["degree_2_or_3"]["post_control_excess_range"]
+    assert 0.0075 < lo <= hi < 0.0090
+    assert m["flag_excess_range"][1] < 0.02
+
+
+def test_t13_flags_at_the_control_are_visible_only_in_the_earliest_era():
+    era = _load("t13_time_control.json")["by_era"]
+    assert era["1998-2004"]["flag_ci"][0] > 0
+    for k in ("2005-2012", "2013-2019", "2020-2026"):
+        assert era[k]["flag_ci"][0] < 0 < era[k]["flag_ci"][1], k
+
+
+def test_t13_no_probe_fires():
+    for p in _load("t13_time_control.json")["probes"]:
+        assert p["fired"] is False, p["probe"]
