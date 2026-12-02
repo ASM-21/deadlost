@@ -120,6 +120,26 @@ CLAIMS: list[tuple[str, str, str, float, str]] = [
     ("online time-forfeit share", "30%", "t12_titled_tuesday.json:termination_mix.loss_types.time", 0.006, "+"),
     ("online sample overlap", "2.4%",
      "t12_titled_tuesday.json:overlap_with_twic_online.share_of_titled_tuesday_sample", 0.002, "+"),
+    ("t13 decisive classical games", "80,343",
+     "t13_time_control.json:control_signature.decisive_games", 0, "+"),
+    ("t13 flag cell excess", "0.12%",
+     "t13_time_control.json:control_signature.flag_cell_loser_39_winner_last.excess_share", 0.0005, "+"),
+    ("t13 forfeit bound at first control", "0.35%",
+     "t13_time_control.json:flag_bound_at_first_control.upper_bound", 0.0005, "+"),
+    ("t13 post-control excess", "0.83%",
+     "t13_time_control.json:control_signature.post_control_loser_40.excess_share", 0.0005, "+"),
+    ("t13 post-control interval low", "0.68%",
+     "t13_time_control.json:control_signature.post_control_loser_40.ci_lo", 0.0005, "+"),
+    ("t13 post-control interval high", "0.96%",
+     "t13_time_control.json:control_signature.post_control_loser_40.ci_hi", 0.0005, "+"),
+    ("t13 early-era flag excess", "0.41%",
+     "t13_time_control.json:by_era.1998-2004.flag_excess_share", 0.0005, "+"),
+    ("t13 forfeit share needed", "40.7%",
+     "t13_time_control.json:tipping_point.forfeit_share_needed_to_equalise", 0.0006, "+"),
+    ("t13 needed over bound", "118",
+     "t13_time_control.json:tipping_point.needed_over_bound", 1, "+"),
+    ("t13 linear-baseline dispersion", "13.4",
+     "t13_time_control.json:baseline_multiverse.fit_dispersion_by_degree.1", 0.05, "+"),
     ("clustering width ratio", "1.48", "t7_falsify.json:probes[3].mean_width_ratio", 0.03, "+"),
     ("TWIC online share from 2020", "55%", "t1_validation.json:twic_format_by_era.2020_on.online", 0.006, "+"),
     ("TWIC classical share before 2020", "95.5%", "t1_validation.json:twic_format_by_era.pre_2020.classical_otb", 0.002, "+"),
@@ -220,6 +240,7 @@ REQUIRED_CAVEATS = {
         "Only the checkmate contrast is a clean estimate",  # claim 9: concession is bounded
         "partially anticipated",                # claim 9: closest prior work exists
         "an upper bound, since it includes",    # claim 9: OTB non-mate includes time forfeits
+        "are not bounded here",                 # claim 9 / track 13: forfeits away from the control
     ],
     "README.md": [
         "studies resignation online only",

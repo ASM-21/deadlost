@@ -1,5 +1,5 @@
 {
-  "created_utc": "2026-10-02T18:37:31.513152+00:00",
+  "created_utc": "2026-12-01T08:13:50.275639+00:00",
   "environment": {
     "python_chess": "1.11.2",
     "numpy": "2.4.4",
@@ -9,7 +9,7 @@
     "engine": "Stockfish 16",
     "git_commit": "f77e8c760f023e9d7f13be9cd6e971143ad50727"
   },
-  "file_count": 141,
+  "file_count": 144,
   "files": {
     "src/deadlost/__init__.py": {
       "group": "code",
@@ -19,9 +19,9 @@
     },
     "src/deadlost/cli.py": {
       "group": "code",
-      "sha256": "7a2608104e066a5ddd3e5cba070131372f1aed9acb5e3b252515971e697c14c7",
-      "bytes": 9119,
-      "mtime": "2026-10-02T18:31:25.339501+00:00"
+      "sha256": "45228de56407e034a29980c82848eb7bf40a5f27e8db5f271375ddd6a69afc3c",
+      "bytes": 9274,
+      "mtime": "2026-12-01T08:07:48.440656+00:00"
     },
     "src/deadlost/engine.py": {
       "group": "code",
@@ -119,6 +119,12 @@
       "bytes": 15121,
       "mtime": "2026-10-02T18:31:25.341845+00:00"
     },
+    "src/deadlost/tracks/t13_time_control.py": {
+      "group": "code",
+      "sha256": "01ea91930ff0415e8d8335ad97d8cf171ea0d5431d453eb4339e24c151d5b8d8",
+      "bytes": 25785,
+      "mtime": "2026-12-01T08:07:19.948744+00:00"
+    },
     "src/deadlost/tracks/t1_ingest.py": {
       "group": "code",
       "sha256": "59698293cc4aa8f92e61b889473359063bcc10cc67f154d777ae4c31994a00fd",
@@ -187,9 +193,9 @@
     },
     "scripts/check_claims.py": {
       "group": "code",
-      "sha256": "4d324ef37e4e0d28794d169e63cca6db6d1e95776328748e3d14b6625aed6f4b",
-      "bytes": 15724,
-      "mtime": "2026-10-02T03:10:52.658864+00:00"
+      "sha256": "64d2b6efe99453814b335982a49f696c8d23486ed8e5f5ae59a303af9b42de20",
+      "bytes": 17136,
+      "mtime": "2026-12-01T08:07:57.768265+00:00"
     },
     "scripts/init_repo.py": {
       "group": "code",
@@ -217,15 +223,21 @@
     },
     "tests/test_core.py": {
       "group": "code",
-      "sha256": "a0e55fbf488d7bd129c5be1c01d755fcd986e9163c06ba066d6b0d98b4518271",
+      "sha256": "8512fe9d2dd788c7b17722d6f7acee4b1a9f1c3f77788c8737910fdc10c2c72a",
       "bytes": 19149,
-      "mtime": "2026-10-02T18:31:25.344226+00:00"
+      "mtime": "2026-12-01T08:12:23.163535+00:00"
     },
     "tests/test_headlines.py": {
       "group": "code",
-      "sha256": "a3add1251e07f535cbc9f5be646d6842b23fd4d7fc582f7bf80689e002feb423",
-      "bytes": 34412,
-      "mtime": "2026-10-02T18:31:25.344641+00:00"
+      "sha256": "b865c5f0509a15dc8f314ea7d1acf5b9e8ebe6c2d9e2cc569dcd61b9f19002ac",
+      "bytes": 37414,
+      "mtime": "2026-12-01T08:07:30.748744+00:00"
+    },
+    "tests/test_t13_time_control.py": {
+      "group": "code",
+      "sha256": "5daf3d9442b71ed9f380c976172a5c9ebbfddd9238cb351808f5abc94243a055",
+      "bytes": 4604,
+      "mtime": "2026-12-01T08:13:42.381858+00:00"
     },
     "results/node_calibration.json": {
       "group": "results",
@@ -256,6 +268,12 @@
       "sha256": "688115afe6a78943db658ea745521280c6c1ce56de30890d2912800835584383",
       "bytes": 5550,
       "mtime": "2026-10-02T18:36:24.625368+00:00"
+    },
+    "results/t13_time_control.json": {
+      "group": "results",
+      "sha256": "0a6cc5ed435d7e07461aea0baaca756980e0d2a925636bcc409c624ca93f564c",
+      "bytes": 17278,
+      "mtime": "2026-12-01T08:07:19.948744+00:00"
     },
     "results/t1_eval_scope_lichess.json": {
       "group": "results",
@@ -337,21 +355,21 @@
     },
     "README.md": {
       "group": "prose",
-      "sha256": "5e8b19412e853b172c4201311b654cb73235b1454914018c628189c5d575fdea",
-      "bytes": 12599,
-      "mtime": "2026-10-02T18:31:51.033442+00:00"
+      "sha256": "895a7aeb8653aed2c375340bc1ef758605641f80d344803620ca51bb6c769088",
+      "bytes": 13543,
+      "mtime": "2026-12-01T08:08:10.117357+00:00"
     },
     "FINDINGS.md": {
       "group": "prose",
-      "sha256": "7cc924dc1a1abb15baaba54e959b5db45a2eaafa68ceb68e26fc967b0e777c50",
-      "bytes": 20311,
-      "mtime": "2026-10-02T03:10:52.659345+00:00"
+      "sha256": "10022811b17369ea1effb7727f38bf4ac2ced3a1f6707ec434cb252cf66482b0",
+      "bytes": 22982,
+      "mtime": "2026-12-01T08:07:57.767918+00:00"
     },
     "ROADMAP.md": {
       "group": "prose",
-      "sha256": "94467b4f40c40405f13c7ac7711fed557698c1356e56d439d5e316c0586615f6",
-      "bytes": 5717,
-      "mtime": "2026-09-24T21:19:24.658817+00:00"
+      "sha256": "d0303a9f329fb9edb2a3c1b814c45409661d7b0488f1cb416e89a718035057a2",
+      "bytes": 6550,
+      "mtime": "2026-12-01T08:10:12.671887+00:00"
     },
     "CONTRIBUTING.md": {
       "group": "prose",

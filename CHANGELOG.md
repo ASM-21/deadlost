@@ -5,6 +5,39 @@ This project versions its *findings* as well as its code: a released number is
 pinned by a test and by an entry in `scripts/check_claims.py`, so any change to
 a published result is a deliberate, reviewable event rather than drift.
 
+## [Unreleased]
+
+### Added
+- **Track 13: the first time control as a natural experiment** (`t13_time_control`).
+  A flag at the move-40 control leaves the loser on 39 moves with the winner having
+  moved last, a single cell of the ending-move distribution that can be read from
+  the move list without termination tags. Measured against a smooth Poisson
+  baseline on 80,343 decisive classical games, the flag cell carries an excess of
+  0.12% (interval touching zero), and time forfeits at the first control are at
+  most 0.35% of classical losses, against the 40.7% that would be needed to erase
+  claim 9's concession gap. The control instead concentrates concessions just
+  after move 40 (0.83% excess, interval 0.68% to 0.96%). Forfeits away from the
+  control are not bounded, and FINDINGS says so. Claim 9's status is unchanged.
+- Five probes for track 13 (P13a-P13e): placebo move numbers, placebo formats
+  (fast over the board, TWIC online, Titled Tuesday and its known time forfeits),
+  24 baseline specifications, an adversarial reading that counts every
+  control-related ending as a forfeit, and a placebo-noise check. None fires. A
+  log-linear baseline is misspecified (dispersion 13.4) and inflates both cells;
+  quadratic and cubic baselines fit to within Poisson noise and agree.
+- `docs/PRACTITIONERS.md`: who could use each finding and what they would do
+  differently (online platforms, coaches and federations, arbiters and organisers,
+  human-like engine teams, designers of other competitive games).
+- `docs/ACADEMIC.md`: closest literature per finding, the gap each fills,
+  candidate venues, and what claim 9 with track 13 still needs to become a short
+  paper. New references there are marked as not yet audited against primary
+  sources.
+- 22 tests (13 estimator tests on synthetic data, 9 headline pins) and 10 new
+  pinned numbers in `scripts/check_claims.py`, plus a required caveat that
+  forfeits away from the control are not bounded.
+
+### Changed
+- README, FINDINGS, ROADMAP, LITERATURE and `deadlost findings` mention track 13.
+
 ## [1.3.0] - 2026-10-02
 
 ### Changed

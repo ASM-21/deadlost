@@ -34,7 +34,12 @@ right, and the FINDINGS text says so.
 losing on time and the two cannot be separated for TWIC, which has no
 termination tags. A corpus with reliable tags on both sides, or one where
 clock data survives, would pin the resignation rate exactly rather than
-bounding it.
+bounding it. **Partly answered by track 13:** the move-40 time control
+acts as a natural experiment, and the ending-move distribution bounds time
+forfeits at the first control at 0.35% of classical losses, against 40.7% that
+would be needed to erase the concession gap. Forfeits later in a game (second
+session, sudden death) leave no move-list signature and remain open; broadcast
+PGNs with per-move clock comments from over-the-board events would close it.
 
 **Old note, kept for context:** **Track 6 needs rebuilding or retiring.** Removing censoring destroyed its
 monotonicity claim and probe P1 destroyed its secondary one. What is left is one
@@ -52,8 +57,14 @@ sampled game and every pinned number.
 **Position-level track 2.** Park (2026) finds most of the engine-versus-human
 signal within opening families. Track 2 aggregates across them.
 
-**Resignation versus time forfeit over the board.** Needs a tournament source
-with termination tags.
+**Resignation versus time forfeit over the board.** Bounded at the first time
+control by track 13 (done). The rest needs a tournament source with termination
+tags or per-move clocks.
+
+**Concession timing at the time control.** Track 13 found lost players concede
+just after reaching move 40. Whether that is a clock bet (hoping the opponent
+flags first) or a milestone effect could be tested with clock-tagged
+over-the-board games: a clock bet predicts the spike grows with time trouble.
 
 ## The concrete next step (from 1.0.0)
 
