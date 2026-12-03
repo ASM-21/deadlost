@@ -1,0 +1,29 @@
+{
+  "title": "deadlost: falsifiable analyses of public chess games against engine ground truth",
+  "upload_type": "software",
+  "description": "Nine claims about chess tested on 190,967 public games (a 2017 lichess.org scrape and a 1998-2026 sample of The Week In Chess), using Stockfish 16 at a fixed node budget as the measuring instrument, and positioned against the published literature, with an independent replication on 165,852 chess.com Titled Tuesday games. The most defensibly new result is that lost positions are saved far more often online than over the board because over-the-board players concede: linking the same 730 titled players by FIDE ID across two unrelated sources, 16.6% of their online losses end in checkmate against 4.3% of their classical over-the-board losses, and the gap holds when both are blitz. About 30% of their online losses are time forfeits. Other results replicate known findings on blunder rates, White's advantage and rating drift, or are consistent with recent work on draw rates and opening evaluation. The repository includes a falsification track with eight probes, specification curves with joint inference, and a stated resolution for every null. Seven earlier claims were withdrawn, three of them after a literature search showed the tournament corpus had become majority online blitz from 2020.",
+  "creators": [
+    {
+      "name": "Morrissey, Andrew",
+      "orcid": "0009-0004-8758-2687"
+    }
+  ],
+  "license": "apache-2.0",
+  "access_right": "open",
+  "keywords": [
+    "chess",
+    "stockfish",
+    "lichess",
+    "reproducible-research",
+    "falsification",
+    "specification-curve"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/ASM-21/deadlost",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "notes": "This is independent personal work, done on my own time. It is not connected to my employer and uses no employer data, information or resources."
+}
