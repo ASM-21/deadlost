@@ -13,9 +13,9 @@
   "files": {
     "src/deadlost/__init__.py": {
       "group": "code",
-      "sha256": "d0c385bf6d4d9df9d30e1b70ae69970ef7f393db9c84b9b8f9b22e5c273e0bd4",
+      "sha256": "5e153d0a294f7aa8541248722901a5ad7599b9c020c5764a1c7d373dc615d635",
       "bytes": 90,
-      "mtime": "2026-10-02T18:31:51.033066+00:00"
+      "mtime": "2026-12-04T04:51:28.634318+00:00"
     },
     "src/deadlost/cli.py": {
       "group": "code",
@@ -355,9 +355,9 @@
     },
     "README.md": {
       "group": "prose",
-      "sha256": "895a7aeb8653aed2c375340bc1ef758605641f80d344803620ca51bb6c769088",
+      "sha256": "281cc1a33ab14c89961d724ab7bd8d5746f21b8f79819f3ac8206af09283bdb0",
       "bytes": 13543,
-      "mtime": "2026-12-01T08:08:10.117357+00:00"
+      "mtime": "2026-12-04T04:51:31.569905+00:00"
     },
     "FINDINGS.md": {
       "group": "prose",
@@ -385,9 +385,9 @@
     },
     "pyproject.toml": {
       "group": "config",
-      "sha256": "b8870877ce502b14a0e33f68d5fca41f1c5fc7f3ed74bd15c4daaa7ffbd06d61",
+      "sha256": "b4b584f454b11809933964f772978b5191082892b0d16ba6311cdebb9854e9b9",
       "bytes": 1937,
-      "mtime": "2026-10-02T18:31:51.032414+00:00"
+      "mtime": "2026-12-04T04:51:28.632469+00:00"
     },
     "scripts/build_all.sh": {
       "group": "config",
