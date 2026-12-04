@@ -7,6 +7,8 @@ a published result is a deliberate, reviewable event rather than drift.
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-04
+
 ### Added
 - **Track 13: the first time control as a natural experiment** (`t13_time_control`).
   A flag at the move-40 control leaves the loser on 39 moves with the winner having
