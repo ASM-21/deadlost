@@ -198,7 +198,7 @@ players compared are a selected, mostly titled group.
   author  = {Morrissey, Andrew},
   title   = {deadlost: falsifiable analyses of public chess games against engine ground truth},
   year    = {2026},
-  version = {1.3.0},
+  version = {1.4.0},
   url     = {https://github.com/ASM-21/deadlost},
   license = {Apache-2.0}
 }
