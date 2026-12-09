@@ -355,9 +355,9 @@
     },
     "README.md": {
       "group": "prose",
-      "sha256": "281cc1a33ab14c89961d724ab7bd8d5746f21b8f79819f3ac8206af09283bdb0",
-      "bytes": 13543,
-      "mtime": "2026-12-04T04:51:31.569905+00:00"
+      "sha256": "0ddb9babad62337e7da09562df959a2bddefef77b0823c98de19425d4ef3a4d0",
+      "bytes": 13650,
+      "mtime": "2026-12-09T14:12:00.327016+00:00"
     },
     "FINDINGS.md": {
       "group": "prose",
