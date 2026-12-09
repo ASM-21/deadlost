@@ -13,6 +13,8 @@
 
 <h1 align="center">deadlost</h1>
 
+<p align="center"><b>Rule tested:</b> A lost position is lost. <b>Verdict: Narrower than claimed.</b></p>
+
 <p align="center"><b>Chess folk wisdom, tested on hundreds of thousands of real games with Stockfish as the referee.<br>
 Then attacked, as hard as it was built, by a track whose only job is to break the others.</b></p>
 
