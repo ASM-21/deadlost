@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/ASM-21/deadlost/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/ASM-21/deadlost/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://zenodo.org/badge/latest-doi/1402221575"><img alt="DOI" src="https://zenodo.org/badge/1402221575.svg"></a>
   <img alt="tests" src="https://img.shields.io/badge/tests-164%20passing-1f4e79">
   <img alt="pinned numbers" src="https://img.shields.io/badge/pinned%20numbers-57-1f4e79">
   <img alt="claims retracted" src="https://img.shields.io/badge/claims%20retracted-7-c0504d">
