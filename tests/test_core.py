@@ -310,6 +310,18 @@ def test_bootstrap_slope_interval_contains_truth():
     assert iv.lo < 0.5 < iv.hi
 
 
+def test_two_sided_p_is_capped_at_one():
+    # Every draw equal to the null put both tails at 1.0 and returned p = 2.
+    assert stats.two_sided_p_from_boot(np.zeros(100)) == 1.0
+
+
+def test_two_sided_p_ignores_nan_draws():
+    # 90 undefined resamples and 10 positive ones: the floor is 1/10, not 1/100.
+    draws = np.array([np.nan] * 90 + [1.0] * 10)
+    assert stats.two_sided_p_from_boot(draws) == pytest.approx(0.1)
+    assert np.isnan(stats.two_sided_p_from_boot(np.array([np.nan, np.nan])))
+
+
 # --------------------------------------------------------------------------
 # opening classification
 # --------------------------------------------------------------------------

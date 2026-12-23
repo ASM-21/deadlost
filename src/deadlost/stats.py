@@ -165,10 +165,16 @@ def bootstrap_slope(
 
 
 def two_sided_p_from_boot(draws: np.ndarray, null: float = 0.0) -> float:
-    """Bootstrap p-value for `stat != null`, floored at 1/n_boot."""
+    """Bootstrap p-value for `stat != null`, floored at 1/n_boot and capped at 1.
+
+    Non-finite draws (a resample where the statistic was undefined) are dropped
+    before counting. Counting them as "not on either side" would shrink both
+    tail fractions and understate p.
+    """
     draws = np.asarray(draws, dtype=float)
+    draws = draws[np.isfinite(draws)]
     n = len(draws)
     if n == 0:
         return float("nan")
     frac = min((draws <= null).mean(), (draws >= null).mean())
-    return max(2 * frac, 1.0 / n)
+    return min(1.0, max(2 * frac, 1.0 / n))

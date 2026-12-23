@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -280,12 +281,68 @@ def check_caveats_and_overclaiming() -> list[str]:
     return errs
 
 
+def count_retractions(findings_text: str) -> int:
+    """Rows in FINDINGS.md's retractions table."""
+    if "## Retractions" not in findings_text:
+        return 0
+    section = findings_text.split("## Retractions", 1)[1].split("\n## ", 1)[0]
+    return len(re.findall(r"^\| *\d+ *\|", section, flags=re.M))
+
+
+def count_tests() -> int | None:
+    """Tests pytest collects, or None if pytest is not installed."""
+    try:
+        out = subprocess.run(
+            [sys.executable, "-m", "pytest", "--collect-only", "-p", "no:cacheprovider"],
+            cwd=ROOT, capture_output=True, text=True, check=False,
+        ).stdout
+    except OSError:
+        return None
+    m = re.search(r"(\d+) tests? collected", out)
+    return int(m.group(1)) if m else None
+
+
+#: Counts the README states about the repository itself. The badges sit in HTML
+#: that the percentage scanner strips, so before this check a badge could go
+#: stale silently (the pinned-numbers badge said 57 while 67 were registered).
+README_COUNTS = (
+    ("pinned-numbers badge", r"badge/pinned%20numbers-(\d+)-", "claims"),
+    ("pinned-numbers prose", r"(\d+) published numbers are bound", "claims"),
+    ("retractions badge", r"badge/claims%20retracted-(\d+)-", "retractions"),
+    ("tests badge", r"badge/tests-(\d+)%20passing", "tests"),
+    ("tests layout line", r"tests/ +(\d+) tests", "tests"),
+)
+
+
+def check_readme_counts(readme_text: str, actual: dict[str, int | None]) -> list[str]:
+    errs = []
+    for label, pattern, key in README_COUNTS:
+        want = actual.get(key)
+        if want is None:
+            continue
+        found = re.findall(pattern, readme_text)
+        if not found:
+            errs.append(f"MISSING COUNT    README {label} not found")
+        for f in found:
+            if int(f) != want:
+                errs.append(f"STALE COUNT      README {label} says {f}, actual is {want}")
+    return errs
+
+
 def main() -> int:
     errs = (
         check_registry()
         + check_retractions()
         + check_every_percent_in_readme_is_registered()
         + check_caveats_and_overclaiming()
+        + check_readme_counts(
+            (ROOT / "README.md").read_text(),
+            {
+                "claims": len(CLAIMS),
+                "retractions": count_retractions((ROOT / "FINDINGS.md").read_text()),
+                "tests": count_tests(),
+            },
+        )
     )
     if errs:
         print("claims check FAILED\n")
