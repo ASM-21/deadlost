@@ -7,6 +7,15 @@ a published result is a deliberate, reviewable event rather than drift.
 
 ## [Unreleased]
 
+### Fixed
+- The README's pinned-numbers badge said 57 while 67 numbers are registered in
+  `scripts/check_claims.py`. The claims check now also verifies the README's
+  self-describing counts (pinned numbers, retractions, tests), which sit in badge
+  HTML that the percentage scanner strips.
+- `stats.two_sided_p_from_boot` returned p = 2 when every draw equalled the null
+  and counted undefined (NaN) draws in the denominator. It is now capped at 1 and
+  drops non-finite draws. No shipped track calls it, so no published number moves.
+
 ## [1.4.0] - 2026-12-04
 
 ### Added

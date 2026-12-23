@@ -5,8 +5,8 @@
 <p align="center">
   <a href="https://github.com/ASM-21/deadlost/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/ASM-21/deadlost/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://zenodo.org/badge/latest-doi/1402221575"><img alt="DOI" src="https://zenodo.org/badge/1402221575.svg"></a>
-  <img alt="tests" src="https://img.shields.io/badge/tests-164%20passing-1f4e79">
-  <img alt="pinned numbers" src="https://img.shields.io/badge/pinned%20numbers-57-1f4e79">
+  <img alt="tests" src="https://img.shields.io/badge/tests-169%20passing-1f4e79">
+  <img alt="pinned numbers" src="https://img.shields.io/badge/pinned%20numbers-67-1f4e79">
   <img alt="claims retracted" src="https://img.shields.io/badge/claims%20retracted-7-c0504d">
   <img alt="python" src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue">
   <img alt="licence" src="https://img.shields.io/badge/licence-Apache--2.0-green">
@@ -237,7 +237,7 @@ src/deadlost/
   cli.py, export.py    the deadlost command and the reusable dataset
   tracks/t1..t13       one module per question
 scripts/               fetch, build, claims check, power report, manifest, report page
-tests/                 164 tests: behaviour, headline pins, retraction guards
+tests/                 169 tests: behaviour, headline pins, retraction guards
 results/               committed results, the single source of truth for all prose
 data/eval/             committed engine evaluations
 docs/                  literature review, bibliography, FAQ, findings page
